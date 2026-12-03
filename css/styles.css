@@ -285,6 +285,82 @@ nav.scrolled {
   color: #ffffff;
 }
 
+/* ── Hover texture: drifting color wash + film grain ── */
+
+.work-row:not(.work-row--soon) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.work-row:not(.work-row--soon) > * {
+  position: relative;
+  z-index: 1;
+}
+
+.work-row:not(.work-row--soon)::before,
+.work-row:not(.work-row--soon)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Soft waves of lighter/darker purple, oversized so the drift never shows an edge */
+.work-row:not(.work-row--soon)::before {
+  inset: -60%;
+  background:
+    radial-gradient(ellipse 30% 22% at 30% 40%, rgba(190, 170, 255, 0.95), transparent 70%),
+    radial-gradient(ellipse 28% 20% at 70% 60%, rgba(45, 15, 170, 0.9), transparent 70%),
+    radial-gradient(ellipse 56% 16% at 55% 35%, rgba(255, 0, 229, 0.4), transparent 70%);
+  animation: work-wave 20s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+/* Film grain from an SVG noise filter */
+.work-row:not(.work-row--soon)::after {
+  inset: -100px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 2.4 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  animation: work-grain 0.4s steps(3) infinite;
+  animation-play-state: paused;
+}
+
+.work-row:not(.work-row--soon):hover::before,
+.work-row:not(.work-row--soon):focus-visible::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.work-row:not(.work-row--soon):hover::after,
+.work-row:not(.work-row--soon):focus-visible::after {
+  opacity: 0.9;
+  animation-play-state: running;
+}
+
+@keyframes work-wave {
+  0%   { transform: translate(-6%, -4%) rotate(0deg) scale(1); }
+  50%  { transform: translate(5%, 3%) rotate(6deg) scale(1.08); }
+  100% { transform: translate(-3%, 6%) rotate(-4deg) scale(1.02); }
+}
+
+@keyframes work-grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-37px, 23px); }
+  40%  { transform: translate(29px, -41px); }
+  60%  { transform: translate(-19px, -13px); }
+  80%  { transform: translate(43px, 31px); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-row:not(.work-row--soon)::before,
+  .work-row:not(.work-row--soon)::after {
+    animation: none;
+  }
+}
+
 /* "Coming soon" rows — in progress, not yet linked */
 .work-row--soon {
   cursor: default;
@@ -775,6 +851,84 @@ h4 {
   line-height: 1.5;
   color: var(--body);
 }
+
+/* ── Image lightbox (js/lightbox.js) ── */
+
+img.is-zoomable {
+  cursor: zoom-in;
+}
+
+img.is-zoomable:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  /* Fill the viewport so a click anywhere lands on the dialog and closes it */
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lightbox-in 0.2s ease-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* 90% of the viewport or the image's own size, whichever is smaller */
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--strong);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] { animation: none; }
+}
+
 /* ── Responsive ───────────────────────────────────────────── */
 
 @media (max-width: 900px) {
