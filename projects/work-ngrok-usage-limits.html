@@ -51,7 +51,7 @@
           </div>
           <div class="pd-meta-item">
             <span class="pd-meta-label">Design tools</span>
-            <span class="pd-meta-value">Figma, Figjam, Claude</span>
+            <span class="pd-meta-value">Figma, FigJam, Claude</span>
           </div>
         </div>
       </div>
@@ -79,17 +79,17 @@
     <section class="pd-section pd-col">
       <h2 class="pd-h2">Nobody likes a surprise bill or data throttle.</h2>
       <div class="pd-body">
-        <p>One of the first projects at ngrok was to finish a redesign of the Usage page that had already been through a few explorations before I arrived. As the team and I dug in, we realized that we also needed a way to communicate when usage was about to hit a limit, so customers wouldn’t end up with either a surprise bill or a costly service interruption. Easy, right? Well, no, not really...</p>
+        <p>One of my first projects at ngrok was to finish a redesign of the Usage page that had already been through a few explorations before I arrived. As the team and I dug in, we realized that we also needed a way to communicate when usage was about to hit a limit, so customers wouldn’t end up with either a surprise bill or a costly service interruption. Easy, right? Well, no, not really...</p>
         <p>There were 2 major challenges the team and I had to design around. First, our billing platform, Orb, had some extreme limitations on what data reporting we could get back from it. Second, the kinds of limits customers could hit with their usage were extremely varied. Some, like IP Policies, could be upgraded by request, but would cause service interruption in the meantime. Others could cause an immediate billing increase for any overage. A third type could not be upgraded, didn’t contribute to the bill cost, but did throttle data. And a fourth type, like Secrets Per Vault, had an X per Y limit: Users could have 500 vaults, each with 500 secrets. Yikes.</p>
       </div>
 
-      <figure class="pd-figure">
+      <!-- <figure class="pd-figure">
         <img src="../images/ul-limit-types.png" alt="A table of all the possible limits a user could hit with their usage and endpoint traffic" width="1880" height="912" loading="lazy" decoding="async">
         <figcaption class="pd-caption">
           <svg class="pd-caption-arrow" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
           <span>This is a screenshot of all the possible limits a user could hit with their usage and endpoint traffic (endpoint is a basic building block of the ngrok platform).</span>
         </figcaption>
-      </figure>
+      </figure> -->
     </section>
 
     <!-- Process ───────────────────────────────────────── -->
@@ -116,20 +116,20 @@
         </figcaption>
       </figure>
 
-      <div class="pd-body">
+      <!-- <div class="pd-body">
         <p>After creating some rough sketches in Whimsical (which I no longer have, I’m sooooo sorry), I started mapping out flows and screens with our actual component library in Figma. Below is just one example of several iterations. Don’t worry, you don’t need to zoom in on your browser to 7000%. I’ll show all the gory details in just a bit. Want to know more about ideas and explorations that didn’t make the final cut? I’ll be happy to walk through them in a 1:1 setting.</p>
-      </div>
+      </div> -->
 
-      <figure class="pd-figure">
+      <!-- <figure class="pd-figure">
         <img src="../images/ul-first-iteration.png" alt="One of the early iterations of Usage &amp; Limits flows and screens in Figma" width="1880" height="806" loading="lazy" decoding="async">
         <figcaption class="pd-caption">
           <svg class="pd-caption-arrow" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
           <span>One of the early iterations of flows and screens</span>
         </figcaption>
-      </figure>
+      </figure> -->
 
       <div class="pd-body">
-        <p>My design process for Usage &amp; Limits had me mostly in Figma working out details, flows, and states. I met with the project’s tech lead / pm on a daily basis at the beginning to iterate rapidly. Once we got things to a more cohesive state, we started getting design feedback from a handful of customers via Slack and Zoom. When we were confident with the feedback, I started working directly with front and back end engineers to make sure my ideas were communicated clearly, and to solve any design problems that inevitably came up when testing with real data.</p>
+        <p>My design process for Usage &amp; Limits had me mostly in Figma working out details, flows, and states. I met with the project’s tech lead / PM on a daily basis at the beginning to iterate rapidly. Once we got things to a more cohesive state, we started getting design feedback from a handful of customers via Slack and Zoom. When we were confident in the feedback, I started working directly with front-end and back-end engineers to make sure my ideas were communicated clearly, and to solve any design problems that inevitably came up when testing with real data.</p>
       </div>
     </section>
 
@@ -145,12 +145,12 @@
 
     <section class="pd-section pd-col">
       <div class="pd-body">
-        <p>As shown above in the Process section, I designed a Usage and Limits hub consisting of:</p>
+        <p>As shown above in the Process section, I designed a Usage &amp; Limits hub consisting of:</p>
         <ul>
           <li>A Usage &amp; Limits Overview page</li>
           <li>A Usage detail page</li>
           <li>A Limits detail page</li>
-          <li>An Endpoint Activity detail page (not shown for brevity, you ain’t got all day.)</li>
+          <li>An Endpoint Activity detail page (not shown for brevity. You ain’t got all day.)</li>
         </ul>
       </div>
     </section>
@@ -158,7 +158,7 @@
     <section class="pd-section pd-col">
       <h3 class="pd-h3">Usage &amp; Limits Overview</h3>
       <div class="pd-body">
-        <p>This is the first screen of the hub, and where users land if they click “Usage &amp; Limits” in the primary nav. It’s meant to show the highest level information of all the 3 sub pages.</p>
+        <p>This is the first screen of the hub, and where users land if they click “Usage &amp; Limits” in the primary nav. It’s meant to show the highest-level information from all 3 subpages.</p>
       </div>
 
       <figure class="pd-figure">
@@ -173,7 +173,7 @@
     <section class="pd-section pd-col">
       <h3 class="pd-h3">Usage Detail</h3>
       <div class="pd-body">
-        <p>This is the screen that shows anything directly related to the cost of a users’ monthly “pay-as-you-go” bill, and are not considered a limit.</p>
+        <p>This is the screen that shows anything directly related to the cost of a users’ monthly “pay-as-you-go” bill, and is not considered a limit.</p>
       </div>
 
       <figure class="pd-figure">
@@ -208,7 +208,7 @@
       </figure>
 
       <div class="pd-body">
-        <p>*While <strong>most</strong> users don’t care about usage and limits unless they’re a problem, some users really like to dig into the technical details of limits. Like is it possible to actually hit MAX_SAFE_INTEGER number of HTTP Connections per Month? Challenge accepted! For those users, we have all the info they need in Docs.</p>
+        <p>*While <strong>most</strong> users don’t care about usage and limits unless they’re a problem, some users really like to dig into the technical details of limits. Like, is it possible to actually hit MAX_SAFE_INTEGER number of HTTP Connections per Month? Challenge accepted! For those users, we have all the info they need in Docs.</p>
       </div>
     </section>
 
@@ -225,9 +225,9 @@
     <section class="pd-section pd-col">
       <h2 class="pd-h2">What impact did my design have?</h2>
       <ul class="pd-list">
-        <li>This new feature gave users access to usage and limits data that was previously hidden to them.</li>
+        <li>This new feature gave users access to usage and limits data that was previously hidden from them.</li>
         <li>The feature is just now rolling out to GA users. Early feedback is positive, but I’ll update this with real metrics when I have them.</li>
-        <li>This is just the foundation of usage &amp; limits communication in the ngrok product. Next, I will be exploring ways to surface Usage &amp; Limits alerts to users in the app, via email, and in command line.</li>
+        <li>This is just the foundation of usage &amp; limits communication in the ngrok product. Next, I will be exploring ways to surface Usage &amp; Limits alerts to users in the app, via email, and in the command line.</li>
       </ul>
     </section>
 

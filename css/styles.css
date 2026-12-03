@@ -15,8 +15,8 @@
   --bg-accent:   #202020;   /* lighter accent panels  */
   --bg-footer:   #101010;   /* footer / contact dark  */
   --bg-about:    #252626;   /* about section bg       */
-  --border:      #353535;   /* primary border         */
-  --border-light:#464646;   /* lighter divider        */
+  --border:      #282828;   /* primary border         */
+  --border-light:#3c3c3c;   /* lighter divider        */
   --bg-darkest:  #0d0d0d;   /* deepest panel (header) */
   --bg-main:     #191919;   /* project body bg        */
   --purple:      #7E57FF;   /* purple accent          */
@@ -145,8 +145,8 @@ nav.scrolled {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.4;
-  mix-blend-mode: soft-light;
+  opacity: 1;
+ 
 }
 
 .hero-message {
@@ -167,11 +167,11 @@ nav.scrolled {
   gap: 30px;
   padding: 40px var(--gutter) 40px;
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 0px solid var(--border);
 }
 
 .section-head--ruled {
-  border-top: 1px solid var(--border);
+  border-top: 0 solid var(--border);
 }
 
 .section-label {
@@ -213,7 +213,7 @@ nav.scrolled {
   justify-content: space-between;
   gap: clamp(2rem, 5vw, 5rem);
   padding: clamp(2.5rem, 5vw, 80px);
-  background: var(--bg-accent);
+  background: var(--bg-darkest);
   border-bottom: 1px solid var(--border);
   color: inherit;
   transition: background-color 0.25s ease;
@@ -249,15 +249,15 @@ nav.scrolled {
   display: flex;
   align-items: center;
   padding-left: 30px;
-  border-left: 3px solid var(--border);
+  border-left: 3px solid var(--purple);
   transition: border-color 0.25s ease;
 }
 
 .work-row-desc p {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(1.05rem, 1.6vw, 27px);
-  line-height: 1.5;
+  font-size: clamp(0.85rem, 1.3vw, 22px);
+  line-height: 1.8;
   color: var(--muted);
   max-width: 460px;
   transition: color 0.25s ease;
@@ -312,9 +312,9 @@ nav.scrolled {
   inset: -60%;
   background:
     radial-gradient(ellipse 30% 22% at 30% 40%, rgba(190, 170, 255, 0.95), transparent 70%),
-    radial-gradient(ellipse 28% 20% at 70% 60%, rgba(45, 15, 170, 0.9), transparent 70%),
-    radial-gradient(ellipse 56% 16% at 55% 35%, rgba(255, 0, 229, 0.4), transparent 70%);
-  animation: work-wave 20s ease-in-out infinite alternate;
+    radial-gradient(ellipse 28% 20% at 70% 60%, rgba(45, 15, 170, 0.9), transparent 80%),
+    radial-gradient(ellipse 56% 16% at 55% 35%, rgba(255, 0, 229, 0.4), transparent 80%);
+  animation: work-wave 10s ease-in-out infinite alternate;
   animation-play-state: paused;
 }
 
@@ -425,7 +425,7 @@ nav.scrolled {
 /* ── About ────────────────────────────────────────────────── */
 
 .about {
-  background: var(--bg-about);
+  background: var(--bg) url("../images/about-bg.png") center / cover no-repeat;
 }
 
 .about-inner {
@@ -462,7 +462,7 @@ nav.scrolled {
   font-family: var(--font-mono);
   font-weight: 300;
   font-size: 0.85rem;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--pink);
 }
@@ -471,14 +471,14 @@ nav.scrolled {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: clamp(1.5rem, 3.2vw, 36px);  /* floor ~27px on phones, cap 36px on desktop */
-  line-height: 1.2;
+  line-height: 1.4;
   letter-spacing: -0.01em;
   color: #fff5f5;
 }
 
 .about-body p {
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.8;
   color: var(--body);
 }
 
