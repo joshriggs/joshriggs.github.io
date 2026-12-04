@@ -145,8 +145,9 @@ nav.scrolled {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: right center;
   opacity: 1;
- 
+  position:fixed;
 }
 
 .hero-message {
